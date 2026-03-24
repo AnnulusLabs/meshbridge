@@ -1,0 +1,60 @@
+# MeshBridge configuration
+# Copy to config/meshbridge.yaml and edit
+
+bridge:
+  mode: bidirectional            # mesh_to_sat | sat_to_mesh | bidirectional
+  satellite_contacts:            # phone numbers to receive mesh messages via sat SMS
+    # - "+15551234567"
+  emergency_contacts:            # numbers for SOS/position alerts (separate list)
+    # - "+15559876543"
+  queue_max: 100                 # store-and-forward buffer (messages queued when sat unavailable)
+  dedup_window_s: 300            # ignore duplicate messages within this window (seconds)
+  prefix_tag: "[MESH]"           # prefix added to outbound satellite SMS
+  batch_window_s: 5.0            # accumulate outbound messages for N seconds before flushing
+                                 # (reduces satellite air time by concatenating same-dest messages)
+
+meshtastic:
+  ble_address: null              # null = auto-discover first Meshtastic device
+  channel: 0                     # primary encrypted channel
+  encryption_key: null           # null = use device's configured key
+  reconnect_interval_s: 10       # seconds between reconnect attempts
+  scan_timeout_s: 15             # BLE scan duration
+
+lorawan:
+  enabled: false                 # enable LoRaWAN sensor packet decoding
+  app_eui: null                  # LoRaWAN application EUI (for gateway mode)
+  app_key: null                  # LoRaWAN app key
+
+mqtt:
+  enabled: false                 # MQTT fallback when wifi available
+  broker: "mqtt.example.com"
+  port: 1883
+  topic_prefix: "meshbridge/"
+  username: null
+  password: null
+
+# Hardware sensor relay
+# Reads local sensors and broadcasts readings over mesh and satellite.
+# Each sensor section can be enabled independently.
+sensors:
+  enabled: false                 # master enable — set true to activate sensor relay
+  interval_s: 300                # seconds between sensor read cycles
+
+  geiger:
+    enabled: false               # GQ GMC-300E / GMC-500 Geiger counter
+    port: "/dev/ttyUSB0"         # USB serial port (Linux) or "COM16" (Windows)
+    baud: 57600                  # 57600 for GMC-300E, 115200 for GMC-500+
+
+  ecoflow:
+    enabled: false               # EcoFlow Delta 2 battery monitor
+    broadcast_port: 4000         # EcoFlow LAN UDP broadcast port (default 4000)
+
+  nanovna:
+    enabled: false               # NanoVNA F V2 RF analyser
+    port: "/dev/ttyUSB1"         # USB serial port
+    baud: 115200
+    spot_freq_mhz: 433.0         # frequency for S11 spot measurement
+
+# General
+log_file: "meshbridge.log"
+verbose: false                   # true = dry-run mode (logs instead of sending SMS)

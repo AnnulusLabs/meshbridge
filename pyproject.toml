@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshbridge"
+version = "0.1.0"
+description = "Meshtastic-to-Satellite bridge — LoRa mesh to global reach via phone satellite uplink"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "AnnulusLabs LLC", email = "steve@annuluslabs.com"},
+]
+keywords = ["meshtastic", "lora", "satellite", "mesh", "bridge", "lorawan", "off-grid"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Android",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications",
+]
+
+dependencies = [
+    "bleak>=0.21.0",
+    "protobuf>=4.0",
+    "cryptography>=41.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+meshtastic = ["meshtastic>=2.3.0"]
+mqtt = ["paho-mqtt>=2.0"]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+meshbridge = "meshbridge.bridge:main"
+
+[project.urls]
+Homepage = "https://github.com/AnnulusLabs/meshbridge"
+Repository = "https://github.com/AnnulusLabs/meshbridge"
+Issues = "https://github.com/AnnulusLabs/meshbridge/issues"
+
+[tool.setuptools.packages.find]
+include = ["meshbridge*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
